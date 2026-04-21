@@ -186,7 +186,9 @@ impl<'a> CppWrapperHeader<'a> {
 
         let mut sorted: Vec<Type> = Vec::new();
         while !definition_topology.peek_all().is_empty() {
-            let list = definition_topology.pop_all();
+            let mut list = definition_topology.pop_all();
+            list.sort_unstable();
+
             for name in list {
                 match self.ci.get_type(&name) {
                     Some(type_) => sorted.push(type_.clone()),
